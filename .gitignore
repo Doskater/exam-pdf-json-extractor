@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+tmp/
+state/
+sample_output/*
+!sample_output/README.md
+!sample_output/dataset_profile.csv
+!sample_output/quality_report.md

@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/exam-pdf-extraction.schema.json",
+  "title": "Exam PDF Extraction",
+  "type": "object",
+  "required": ["schema_version", "source_file", "profile", "pages", "questions", "assets"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "source_file": { "type": "string" },
+    "source_path": { "type": "string" },
+    "profile": {
+      "type": "object",
+      "required": ["source_file", "page_count", "questions", "answers_found", "assets", "warnings"],
+      "properties": {
+        "source_file": { "type": "string" },
+        "page_count": { "type": "integer" },
+        "embedded_text_pages": { "type": "integer" },
+        "ocr_pages": { "type": "integer" },
+        "empty_text_pages": { "type": "integer" },
+        "rotated_pages": { "type": "array", "items": { "type": "integer" } },
+        "questions": { "type": "integer" },
+        "answers_found": { "type": "integer" },
+        "assets": { "type": "integer" },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["page", "width", "height", "rotation", "text_source", "text_chars", "sample_text"],
+        "properties": {
+          "page": { "type": "integer" },
+          "width": { "type": "number" },
+          "height": { "type": "number" },
+          "rotation": { "type": "integer" },
+          "text_source": { "type": "string", "enum": ["embedded", "ocr"] },
+          "text_chars": { "type": "integer" },
+          "image_count": { "type": "integer" },
+          "drawing_count": { "type": "integer" },
+          "sample_text": { "type": "string" }
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "number", "label", "section", "page_span", "prompt", "options", "answer", "assets", "confidence"],
+        "properties": {
+          "id": { "type": "string" },
+          "number": { "type": "string" },
+          "label": { "type": "string" },
+          "section": { "type": "string" },
+          "source_type": { "type": "string" },
+          "page_start": { "type": "integer" },
+          "page_end": { "type": "integer" },
+          "page_span": { "type": "array", "items": { "type": "integer" } },
+          "prompt": { "type": "string" },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "text"],
+              "properties": {
+                "label": { "type": "string" },
+                "text": { "type": "string" }
+              }
+            }
+          },
+          "answer": {
+            "anyOf": [
+              { "type": "null" },
+              {
+                "type": "object",
+                "required": ["value", "source", "page", "confidence"],
+                "properties": {
+                  "value": { "type": "string" },
+                  "source": { "type": "string" },
+                  "page": { "type": "integer" },
+                  "confidence": { "type": "number" }
+                }
+              }
+            ]
+          },
+          "assets": { "type": "array", "items": { "type": "string" } },
+          "layout_regions": { "type": "array" },
+          "confidence": { "type": "number" },
+          "extraction_notes": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "page", "bbox", "file", "associated_question_id", "confidence"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string" },
+          "page": { "type": "integer" },
+          "bbox": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+          "file": { "type": "string" },
+          "associated_question_id": { "type": ["string", "null"] },
+          "confidence": { "type": "number" }
+        }
+      }
+    }
+  }
+}
